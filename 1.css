@@ -1,0 +1,209 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+}
+
+/* Header fijo */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #2ea6dd;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.cointainer-busqueda {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.barra {
+    background-color: rgb(46, 166, 221);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    margin-right: 16px;
+}
+
+/* Barra de búsqueda */
+.busqueda-central {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+}
+
+.busqueda-central input {
+    height: 40px;
+    width: 350px;
+    font-size: 1.2rem;
+    padding: 0 16px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+}
+.busqueda-central input:focus {
+    box-shadow: 0 0 6px rgba(46,166,221,0.6);
+}
+
+/* Botón lupa */
+.boton-lupa {
+    background: white;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.boton-lupa:hover {
+    background: #f0f0f0;
+    transform: scale(1.05);
+}
+
+/* Menú */
+.menu {
+    margin-left: 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.menu-opciones {
+    display: none;
+    position: absolute;
+    top: 48px;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 10;
+    flex-direction: column;
+    min-width: 160px;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: all 0.2s ease;
+}
+.menu-opciones[style*="block"] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.menu-opciones button {
+    background: none;
+    border: none;
+    padding: 12px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 100%;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.menu-opciones button:hover {
+    background: #f0f0f0;
+    transform: scale(1.02);
+}
+
+/* Resultados */
+#resultados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 32px;
+    padding: 0 16px 32px;
+}
+
+.resultado-item {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 20px;
+    margin-bottom: 32px;
+    max-width: 300px;
+    min-width: 250px;
+    flex: 1 1 300px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.resultado-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.tipo-label {
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: 8px;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+}
+
+.tipo-anime { background: #2ecc40; color: #fff; }
+.tipo-serie { background: #0074d9; color: #fff; }
+.tipo-pelicula { background: #ff4136; color: #fff; }
+.tipo-libro { background: #888; color: #fff; }
+
+.toggle-info {
+    margin: 12px 0;
+    background: #2d8cff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.toggle-info:hover {
+    background: #1a73e8;
+    transform: scale(1.03);
+}
+
+.info-detalle {
+    margin-top: 10px;
+    background: #f8f8f8;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.estado {
+    margin-top: 12px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+.estado label {
+    cursor: pointer;
+}
